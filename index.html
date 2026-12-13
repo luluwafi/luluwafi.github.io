@@ -50,6 +50,12 @@ h2{font-size:15px;font-weight:600;opacity:.8;margin:30px 0 12px}
 .co b.aj{color:#b8862b;font-family:"Aref Ruqaa",serif;font-size:15px}
 .full[aria-disabled=true]{cursor:default}
 .full{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:30px;border-radius:16px;background:var(--g);color:#2a120b;font-weight:800;text-decoration:none;font-size:17px}
+#soc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 8px;justify-items:center}
+#soc a{width:100%;max-width:54px;height:auto;aspect-ratio:1}
+#soc small{top:calc(100% + 6px)}
+.car{margin-top:24px;padding:4px 14px 6px;border-radius:22px;background:rgba(243,207,148,.09);border:1px solid rgba(243,207,148,.35)}
+.car h2{color:var(--g);opacity:1;margin:18px 0 14px;font-size:16px}
+.car h2 i{margin-inline-end:6px}
 a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 footer{margin-top:26px;font-size:13px;opacity:.6}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -66,6 +72,11 @@ footer{margin-top:26px;font-size:13px;opacity:.6}
 
 <h2>Follow me</h2>
 <div class="soc" id="soc"></div>
+
+<section class="car">
+<h2><i class="fa-solid fa-briefcase"></i> Career profiles</h2>
+<div class="soc" id="car"></div>
+</section>
 
 
 <a class="full" role="link" aria-disabled="true"><i class="fa-solid fa-id-card"></i>Full profile</a>
@@ -92,7 +103,9 @@ const S=[["Instagram","fa-brands fa-instagram","https://www.instagram.com/lulu.w
 ["AJ Careers","img:logos/aljazeera.png","","#fff","#000"]];
 const C=[["KOTC","2013","#fff","logos/kotc.png"],["KUFPEC","2015","#fff","logos/kufpec.png"],["KNPC","2022","#fff","logos/knpc.png"],["KOC","2026","#fff","logos/koc.png"],["Al Jazeera","2026","#fff","logos/aljazeera.png"]];
 document.getElementById('btns').innerHTML=B.map(([n,t,ic,c,u])=>`<a href="${u}" target="_blank" rel="noopener"><i class="${ic}" style="background:${c}"></i><span>${e(n)}<br><small>${e(t)}</small></span><i class="fa-solid fa-chevron-right" style="background:none;color:#9aa3b5;width:auto"></i></a>`).join('');
-document.getElementById('soc').innerHTML=S.map(([n,ic,u,bg,fg])=>`<a ${u?`href="${u}" target="_blank" rel="noopener"`:'role="link" aria-disabled="true"'} aria-label="${n}" title="${n}" style="background:${bg};color:${fg}">${ic.startsWith('t:')?`<em>${e(ic.slice(2))}</em>`:ic.startsWith('svg:')?`<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="${ic.slice(4)}"/></svg>`:ic.startsWith('img:')?`<img src="${ic.slice(4)}" alt="" style="${n=='Bayt'?'width:54px;height:54px;border-radius:16px':'width:44px;height:44px'};object-fit:contain">`:`<i class="${ic}"></i>`}<small>${n}</small></a>`).join('');
+const R=(a)=>a.map(([n,ic,u,bg,fg])=>`<a ${u?`href="${u}" target="_blank" rel="noopener"`:'role="link" aria-disabled="true"'} aria-label="${n}" title="${n}" style="background:${bg};color:${fg}">${ic.startsWith('t:')?`<em>${e(ic.slice(2))}</em>`:ic.startsWith('svg:')?`<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="${ic.slice(4)}"/></svg>`:ic.startsWith('img:')?`<img src="${ic.slice(4)}" alt="" style="${n=='Bayt'?'width:54px;height:54px;border-radius:16px':'width:44px;height:44px'};object-fit:contain">`:`<i class="${ic}"></i>`}<small>${n}</small></a>`).join('');
+document.getElementById('soc').innerHTML=R(S.slice(0,6));
+document.getElementById('car').innerHTML=R(S.slice(6));
 }
 </script>
 </body>
